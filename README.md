@@ -1,0 +1,63 @@
+# Technical Infrastructure Lab
+
+A two-site network, monitoring and security lab that I design, build and run in Costa Rica as an independent project. I use it to practise enterprise network patterns outside my day job in network monitoring support (PRTG, Paessler).
+
+> All addresses, names and diagrams in this repo are examples. No real IPs, hostnames, keys or passwords are published.
+
+## At a glance
+
+| Area | What runs in the lab |
+|---|---|
+| Virtualization | Two Proxmox VE hosts, nightly backups |
+| Network | Cisco Meraki security appliances, switches and access point, managed from the Meraki cloud dashboard |
+| Segmentation | The same VLAN plan at both sites: management, internal, servers, DMZ, VPN, guest, IoT |
+| Site-to-site VPN | Direct WireGuard tunnel plus Meraki AutoVPN; one site sits behind CGNAT on satellite internet |
+| PKI | Internal certificate authority (Windows AD CS) issuing TLS certificates, with CRL-based revocation |
+| Monitoring | PRTG Network Monitor on a Windows Server 2022 VM (sensor build in progress) |
+| IoT | Dedicated IoT Wi-Fi network on its own VLAN; Bluetooth (BLE) and Wi-Fi telemetry sent to an MQTT broker |
+| Security practice | Red/blue-team lab: man-in-the-middle tests, vulnerable web apps, packet capture and log analysis |
+
+## Architecture (example addressing)
+
+```
+        Site A (main)                                Site B (remote, CGNAT / satellite)
+  +---------------------------+                    +---------------------------+
+  | Meraki MX  (VLANs 10-70)  |<== WireGuard ====> | Meraki MX  (same VLANs)   |
+  |                           |<== Meraki AutoVPN=>|                           |
+  | Proxmox host              |                    | Proxmox host              |
+  |  - PRTG core (Win 2022)   |                    |  - lab VMs                |
+  |  - MQTT broker            |                    |                           |
+  |  - PKI / CA               |                    |                           |
+  | Meraki MR access point    |                    |                           |
+  |  - IoT SSID -> IoT VLAN   |                    |                           |
+  +---------------------------+                    +---------------------------+
+
+  Example VLAN plan (both sites):
+  10 management | 20 internal | 30 servers | 40 DMZ | 50 VPN | 60 guest | 70 IoT
+```
+
+## Troubleshooting write-ups
+
+Real problems from the lab: what broke, how I found it, and the fix.
+
+- [A lab VM lost its gateway: switch port drifted from trunk to access](writeups/01-trunk-drift.md)
+- [IoT Wi-Fi clients got no address: missing VLAN tag on the SSID](writeups/02-iot-ssid-vlan-tag.md)
+
+## Related public repos
+
+- [pm1630-radiation](https://github.com/jorescal/pm1630-radiation): proof of concept that streams a Bluetooth radiation dosimeter's readings over MQTT to a cloud dashboard
+- [onc-iot-sensors](https://github.com/jorescal/onc-iot-sensors): IoT sensor telemetry for the lab
+- [one-smart-location](https://github.com/jorescal/one-smart-location): Wi-Fi location analytics experiments (in progress)
+
+## What I'm working on next
+
+- Building out PRTG sensors for every lab device and service (SNMP, ping, HTTP, certificate expiry)
+- Learning Linux, NGINX and Docker hands-on through a self-hosted app deployed on the lab
+- Infrastructure as code with Ansible and Terraform
+- Preparing for the EC-Council Certified Ethical Hacker (CEH) certification
+
+## About me
+
+Network monitoring and infrastructure engineer with 15+ years in technology: Cisco TAC, network and wireless design for AT&T accounts, and PRTG technical support for enterprise customers across the Americas. Electronic engineer.
+
+[LinkedIn](https://www.linkedin.com/in/jorge-ivan-escalante-chaves-ab823323a)
