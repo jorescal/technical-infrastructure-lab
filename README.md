@@ -64,6 +64,15 @@ A family photo-frame system that I'm building to run entirely on the lab, with n
 - **Edge and security:** NGINX reverse proxy in the DMZ with TLS, invite-only accounts, firewall rules per VLAN
 - **Monitoring:** PRTG HTTP sensor on the app's health endpoint
 
+## In progress: CDN & web delivery lab
+
+My current focus. I'm studying DNS, HTTP/HTTPS, TLS, CDN architecture and caching, and turning it into hands-on lab work. **Status: planned, not built yet.**
+
+- **NGINX edge cache:** `proxy_cache` on the DMZ NGINX server with an `X-Cache-Status` header, correct `Cache-Control` handling, and cache keys that work with signed URLs
+- **Tiered caching:** a child cache at Site A and a parent cache at Site B over the site-to-site VPN, similar to a CDN's edge and parent tiers
+- **Recursive DNS resolver:** Unbound in a container, with DNSSEC validation, blocklists (RPZ), only the resolver allowed to send DNS to the Internet, query logs to Splunk and PRTG DNS sensors
+- **What I'll measure:** cache hit ratio, TTLs, negative caching and serve-stale behaviour
+
 ## What I'm working on next
 
 - Building out PRTG sensors for every lab device and service (SNMP, ping, HTTP, certificate expiry)
