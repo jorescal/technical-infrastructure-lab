@@ -49,10 +49,25 @@ Real problems from the lab: what broke, how I found it, and the fix.
 - [onc-iot-sensors](https://github.com/jorescal/onc-iot-sensors): IoT sensor telemetry for the lab
 - [one-smart-location](https://github.com/jorescal/one-smart-location): Wi-Fi location analytics experiments (in progress)
 
+## In progress: Portaretratos (self-hosted digital picture frames)
+
+A family photo-frame system that I'm building to run entirely on the lab, with no cloud services. It is my hands-on project for Linux, Docker, NGINX, SQL, REST APIs and infrastructure as code. **Status: in development, not deployed yet.** The code stays in a private repo.
+
+```
+ phones (web app) --HTTPS--> NGINX reverse proxy (DMZ) --> app VM: FastAPI + React -- PostgreSQL
+                                                              |
+ Raspberry Pi frames (kiosk browser) <------- sync over the lab network
+```
+
+- **App:** family members upload photos from their phones; each Raspberry Pi frame shows a filtered slideshow and keeps working offline from its cache
+- **Platform:** Proxmox VM built with Terraform, configured with Ansible, Docker Compose, PostgreSQL with nightly backups
+- **Edge and security:** NGINX reverse proxy in the DMZ with TLS, invite-only accounts, firewall rules per VLAN
+- **Monitoring:** PRTG HTTP sensor on the app's health endpoint
+
 ## What I'm working on next
 
 - Building out PRTG sensors for every lab device and service (SNMP, ping, HTTP, certificate expiry)
-- Learning Linux, NGINX and Docker hands-on through a self-hosted app deployed on the lab
+- Deploying Portaretratos on the lab and documenting it here
 - Infrastructure as code with Ansible and Terraform
 - Preparing for the EC-Council Certified Ethical Hacker (CEH) certification
 
