@@ -8,13 +8,15 @@ A two-site network, monitoring and security lab that I design, build and run in 
 
 | Area | What runs in the lab |
 |---|---|
-| Virtualization | Two Proxmox VE hosts, nightly backups |
+| Virtualization | Two Proxmox VE hosts (VMs and LXC containers), nightly backups, tested backup/restore migration between hosts |
 | Network | Cisco Meraki security appliances, switches and access point, managed from the Meraki cloud dashboard |
 | Segmentation | The same VLAN plan at both sites: management, internal, servers, DMZ, VPN, guest, IoT |
 | Site-to-site VPN | Direct WireGuard tunnel plus Meraki AutoVPN; one site sits behind CGNAT on satellite internet |
 | PKI | Internal certificate authority (Windows AD CS) issuing TLS certificates, with CRL-based revocation |
-| Monitoring | PRTG Network Monitor on a Windows Server 2022 VM (sensor build in progress) |
-| IoT | Dedicated IoT Wi-Fi network on its own VLAN; Bluetooth (BLE) and Wi-Fi telemetry sent to an MQTT broker |
+| Monitoring | PRTG Network Monitor on a Windows Server 2022 VM: ping, SNMP, NetFlow, TLS-certificate, REST and push sensors for the lab and its cloud services (build in progress) |
+| Logging | Central syslog server (rsyslog container) for both sites, and Splunk Enterprise in Docker |
+| Secrets | Self-hosted password manager (Vaultwarden) for every lab credential |
+| IoT | Dedicated IoT Wi-Fi network; Raspberry Pi collectors and Bluetooth (BLE) / Wi-Fi telemetry sent to an MQTT broker, bridged to Google Cloud |
 | Security practice | Red/blue-team lab: man-in-the-middle tests, vulnerable web apps, packet capture and log analysis |
 
 ## Architecture (example addressing)
@@ -24,11 +26,13 @@ A two-site network, monitoring and security lab that I design, build and run in 
   +---------------------------+                    +---------------------------+
   | Meraki MX  (VLANs 10-70)  |<== WireGuard ====> | Meraki MX  (same VLANs)   |
   |                           |<== Meraki AutoVPN=>|                           |
-  | Proxmox host              |                    | Proxmox host              |
-  |  - PRTG core (Win 2022)   |                    |  - lab VMs                |
-  |  - MQTT broker            |                    |                           |
-  |  - PKI / CA               |                    |                           |
-  | Meraki MR access point    |                    |                           |
+  | Proxmox host 1            |                    | Meraki MR access point    |
+  |  - AD / DNS, MQTT broker  |                    |                           |
+  |  - VPN, reverse proxy     |                    |                           |
+  | Proxmox host 2            |                    |                           |
+  |  - PRTG core (Win 2022)   |                    |                           |
+  |  - CA, Splunk, syslog     |                    |                           |
+  | Meraki MR access points   |                    |                           |
   |  - IoT SSID -> IoT VLAN   |                    |                           |
   +---------------------------+                    +---------------------------+
 
@@ -45,9 +49,9 @@ Real problems from the lab: what broke, how I found it, and the fix.
 
 ## Related public repos
 
-- [pm1630-radiation](https://github.com/jorescal/pm1630-radiation): proof of concept that streams a Bluetooth radiation dosimeter's readings over MQTT to a cloud dashboard
-- [onc-iot-sensors](https://github.com/jorescal/onc-iot-sensors): IoT sensor telemetry for the lab
-- [one-smart-location](https://github.com/jorescal/one-smart-location): Wi-Fi location analytics experiments (in progress)
+- [pm1630-radiation](https://github.com/jorescal/pm1630-radiation): proof of concept that streams a Bluetooth radiation dosimeter's readings through the lab's MQTT broker to Google Cloud (Cloud Run, Firestore, BigQuery), with a private dashboard and a [live public page](https://pm1630-public.web.app)
+- [onc-iot-sensors](https://github.com/jorescal/onc-iot-sensors): the lab's IoT sensor fleet: Raspberry Pi gateways, Arduino sensor nodes and MQTT automation design
+- [one-smart-location](https://github.com/jorescal/one-smart-location): Wi-Fi location analytics on Google Cloud from the Meraki Scanning API: presence alerts and visitor statistics, live for two sites since October 2026
 
 ## In progress: Portaretratos (self-hosted digital picture frames)
 
@@ -75,7 +79,8 @@ My current focus. I'm studying DNS, HTTP/HTTPS, TLS, CDN architecture and cachin
 
 ## What I'm working on next
 
-- Building out PRTG sensors for every lab device and service (SNMP, ping, HTTP, certificate expiry)
+- Building out PRTG sensors for every lab device and service (SNMP, WMI, Proxmox API, alerting)
+- Sending the central syslog and Windows logs into Splunk
 - Deploying Portaretratos on the lab and documenting it here
 - Infrastructure as code with Ansible and Terraform
 - Preparing for the EC-Council Certified Ethical Hacker (CEH) certification
