@@ -40,6 +40,11 @@ A two-site network, monitoring and security lab that I design, build and run in 
   10 management | 20 internal | 30 servers | 40 DMZ | 50 VPN | 60 guest | 70 IoT
 ```
 
+## Skills evidence
+
+[**CV-EVIDENCE.md**](CV-EVIDENCE.md): what I've built for data collection, IoT, Splunk, BigQuery analytics, Google Cloud
+and monitoring, with status (live, built or planned) and links to the code.
+
 ## Troubleshooting write-ups
 
 Real problems from the lab: what broke, how I found it, and the fix.
