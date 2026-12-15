@@ -31,7 +31,7 @@ where I practise, outside my day job in PRTG technical support at Paessler, what
 How the pieces connect. Example names; the real addressing stays private.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph EDGE["IoT edge"]
         DOS["BLE dosimeter"]
         PI["Raspberry Pi collector"]
@@ -86,8 +86,8 @@ flowchart LR
     RUN --> FS --> WEB
     BQ --> LS
     SYS -.->|planned| SPL
-    PRTG -->|"ping, SNMP, NetFlow, REST, push"| SITEA
-    PRTG -->|"heartbeats + anomaly endpoint"| GCP
+    PRTG -->|"ping, SNMP, NetFlow, REST"| MXA
+    PRTG -->|"heartbeats + anomaly checks"| RUN
     CA -->|TLS certificates| NGX
 ```
 
