@@ -15,7 +15,7 @@ Last updated: 2026-12-15
 |---|---|---|
 | Data collection and pipelines | Meraki Scanning API → Cloud Run → Pub/Sub → BigQuery; BLE → MQTT → GCP bridge → Cloud Run | Live since Oct and Dec 2026 |
 | IoT | Raspberry Pi BLE collector, MQTT broker, Meraki BLE/Wi-Fi telemetry, Arduino node design | Live (Pi + Meraki); Arduino nodes planned |
-| Big data and analytics | BigQuery views for sessions, dwell, loyalty, device classification and an anomaly baseline; Looker Studio report | Live |
+| Big data and analytics | BigQuery views for sessions, dwell, loyalty, device classification and an anomaly baseline; Looker Studio report ([public demo](https://lookerstudio.google.com/reporting/a05d8e33-2949-4988-b0bb-5bcbbcd004bf)) | Live |
 | Splunk | Splunk Enterprise in Docker on a hardened VM, data onboarding and SPL practice; HEC pipeline designed | Built; data feeds planned |
 | Cloud (GCP, serverless) | Cloud Run / Cloud Functions gen2, Pub/Sub, BigQuery, Firestore, Firebase Hosting, Secret Manager | Live, inside the free tiers |
 | Monitoring and alerting | PRTG push and REST sensors on cloud endpoints, heartbeats, "no data" alarms | Live |
@@ -68,7 +68,8 @@ In [`src/bigquery/views.sql`](https://github.com/jorescal/one-smart-location/blo
   Cloud Function that PRTG polls.
 - **Looker Studio report** with one page per site (scorecards, proximity, engagement, loyalty and hour-of-day
   charts); layout guide in [`src/LOOKER-STUDIO-LAYOUT.md`](https://github.com/jorescal/one-smart-location/blob/main/src/LOOKER-STUDIO-LAYOUT.md).
-  The live report holds real site data and stays private.
+  **[Public demo dashboard](https://lookerstudio.google.com/reporting/a05d8e33-2949-4988-b0bb-5bcbbcd004bf)**: a copy of the report with the sites renamed
+  Site A and Site B (a calculated label field, so no real site names are shown); the original report stays private.
 
 Background: this rebuilds, on current Google Cloud services, the analytics of **One Smart**, the Wi-Fi
 foot-traffic analytics company I co-founded and served as technology architect (2018–2022).
