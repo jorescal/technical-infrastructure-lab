@@ -147,7 +147,7 @@ mindmap
 
 | Project | What it does | Tech | Status |
 |---|---|---|---|
-| [**One Smart Location**](https://github.com/jorescal/one-smart-location) | Wi-Fi location analytics from the Meraki Scanning API: visitors vs. passersby, dwell time, loyalty, device classification and hourly anomaly detection | Cloud Run, Pub/Sub, Cloud Functions, BigQuery SQL, Looker Studio, Python, PRTG | Live at 2 sites since Oct 2026 |
+| [**One Smart Location**](https://github.com/jorescal/one-smart-location) | Wi-Fi location analytics from the Meraki Scanning API: visitors vs. passersby, dwell time, loyalty, device classification and hourly anomaly detection | Cloud Run, Pub/Sub, Cloud Functions, BigQuery SQL, Looker Studio, Python, PRTG | Live at 2 sites since Oct 2026 ([public demo](https://lookerstudio.google.com/reporting/a05d8e33-2949-4988-b0bb-5bcbbcd004bf)) |
 | [**PM1630 radiation monitoring**](https://github.com/jorescal/pm1630-radiation) · [demo](https://pm1630-public.web.app) | Streams a Bluetooth dosimeter through the lab's MQTT broker to Google Cloud, with a private dashboard and a public page | BLE, Raspberry Pi, MQTT, Cloud Run, Firestore, BigQuery, Firebase | Live since Dec 2026 (proof of concept) |
 | [**ONC IoT sensors**](https://github.com/jorescal/onc-iot-sensors) | The lab's sensor fleet: Pi gateways, Arduino nodes and MQTT automation design | Raspberry Pi, Arduino, Bluetooth, MQTT, PRTG | Pi + Meraki telemetry live; Arduino nodes planned |
 | **Splunk** (in this lab) | Splunk Enterprise in Docker on a hardened VM; SPL practice on ~110k events | Splunk, Docker, Linux, iptables | Built; log and HEC feeds designed |
